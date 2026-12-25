@@ -1,64 +1,28 @@
-# Readme 
+# Car Price Prediction from Scraped Listings
 
-I scraped data from website with python scrapy.
-I made a price prediction after the cleaning and pre-processing stages.
+Scrapes used-car listings from tasit.com with Scrapy, cleans the data with pandas and trains a random forest model to predict the listing price.
 
-#Install scrapy
+## Pipeline
 
-pip install scrapy or conda install -c conda-forge scrapy
+1. **Scraping** – `scrapy_cars/` contains the Scrapy spider that crawls listings brand by brand. Raw output: `Scraping_Cars.csv`.
+2. **Cleaning** – `Data_cleaning.ipynb` turns the raw scrape into `Car_clean_data.csv` (19,476 listings, 14 columns).
+3. **Preprocessing** – `Data_Preprocessing_and_Prediction.ipynb` drops unused columns, removes unrealistic values (mileage, price and model-year ranges), keeps the most common brands and one-hot encodes the categorical features.
+4. **Model** – a scikit-learn `RandomForestRegressor` (700 trees) trained on a 70/30 train/test split.
 
-#Create a project
+## Result
 
-scrapy startproject example
+R² of 0.86 on the test set.
 
-#create a spider
+## Run it
 
-scrapy genspider example2 https://www.website.com
+```bash
+pip install -r requirements.txt
+cd scrapy_cars
+scrapy crawl Car -o Scraping_Cars.csv
+```
 
-#Run spider
-scrapy crawl example2
+Then open the notebooks in Jupyter. The site's layout has probably changed since 2021, so the spider may need updated selectors.
 
-scrapy crawl Spidername -o Output.json
+## Built with
 
-the desired file type can be specified in the setting file
-
-FEED_FORMAT = "csv"
-
-FEED_URI = "Scraping.csv"
-
-# Using scrapy shell 
-Search with scrapy shell to find data
-
-entry : scrapy shell or scrapy shell https://www.website.com
-
-change the website : fetch("https://www.website.com")
-
-open website : view(response)
-
-use xpath or css selector to find data
-response.css("._3a1XQ88S::text").extract() 
-response.xpath('//p/strong/text()').extract()
-
-print response.text (website source code)
-
-
-
-# Machine learning model
-
-After preprocessing random forest regressor is used.
-After linear discriminant analysis accuracy rate increased.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Python, Scrapy, pandas, scikit-learn, matplotlib, seaborn
